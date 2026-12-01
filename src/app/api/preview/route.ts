@@ -34,8 +34,10 @@ export async function GET(
 
   const userRes = await userReq.json()
 
+  const draft = await draftMode()
+
   if (!userReq.ok || !userRes?.user) {
-    draftMode().disable()
+    draft.disable()
     return new Response('You are not allowed to preview this page', { status: 403 })
   }
 
@@ -43,7 +45,7 @@ export async function GET(
     return new Response('Invalid token', { status: 401 })
   }
 
-  draftMode().enable()
+  draft.enable()
 
   redirect(url)
 }
